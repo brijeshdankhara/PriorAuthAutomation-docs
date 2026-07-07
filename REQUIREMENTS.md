@@ -1,22 +1,24 @@
 # Requirements Extraction — Prior Authorization Platform
 
-Derived from [BRD.md](./BRD.md) (v1 draft, July 2026), plus decisions made during kickoff on 2026-07-06.
+Derived from [BRD.md](./BRD.md) (v1 draft, July 2026), plus decisions made during kickoff on 2026-07-06 and a subsequent scope revision on 2026-07-07 (this platform is a portfolio/demo build, not a commercial launch — see [ARCHITECTURE.md](./ARCHITECTURE.md)).
 
-## 1. Kickoff Decisions (supersede/resolve BRD assumptions)
+## 1. Decisions (supersede/resolve BRD assumptions)
 
 | Area | Decision |
 |---|---|
-| Stack | TypeScript full-stack — Node.js backend, React frontend, Postgres |
-| AI provider | AWS Bedrock (confirms BRD assumption A-4) |
-| Initial data | Synthetic prescriptions, patient charts, and payer coverage documents — no real PHI in beta. This relaxes the BAA-before-first-use constraint (C-1) for the build/beta phase, but the system must still be architected as if PHI is flowing from day one, since retrofitting encryption/audit/isolation later is far more expensive than building it in. |
-| Pilot practices / payer set | Not yet chosen. MVP will target a small illustrative set (e.g., 2-3 drugs, 1-2 payers) built for easy extension. |
-| E-fax vendor | Not yet chosen — intake layer must abstract the fax provider. |
-| Repo layout | Multiple repos, prefixed `PriorAuthAutomation-`: `-docs`, `-infra` (CDK), `-backend`, `-frontend`. |
+| Purpose | Portfolio/demonstration build, not a commercial product. No real practices, no real PHI, no pricing/billing work. |
+| Stack | Python backend + infrastructure (serverless: Lambda, Step Functions, Bedrock AgentCore), React + TypeScript frontend, Postgres (Aurora Serverless v2) |
+| AI provider | AWS Bedrock, via Bedrock AgentCore-hosted agents (confirms BRD assumption A-4) |
+| Initial data | Synthetic patient documents (prescriptions, charts) paired with real, publicly available payer policy documents for the criteria library — no real PHI ever. System is still architected as if PHI is flowing (encryption, RLS, audit trail), since that rigor is part of the point of the demo. |
+| Demo drug/payer set | 5 drugs chosen for variety of criterion type — see [DEMO_DRUGS.md](./DEMO_DRUGS.md) |
+| Intake | Secure web upload only. E-fax is out of scope entirely (not deferred). |
+| Repo layout | Multiple repos, prefixed `PriorAuthAutomation-`: `-docs`, `-infra` (CDK, Python), `-backend` (Python), `-frontend` (React/TS). |
+| Environments | Two stages, `Beta` and `Prod`, as independent CloudFormation stacks in one AWS account. |
 
 ## 2. Functional Requirements (from BRD §7, traced)
 
 ### Intake & Workflow
-- FR-1 (BR-1): Accept prescriptions + clinical docs via secure web upload and e-fax.
+- FR-1 (BR-1, revised): Accept prescriptions + clinical docs via secure web upload. (E-fax dropped from scope — see decisions above.)
 - FR-2 (BR-2): Unified work queue — all PA requests, with status, age, priority.
 - FR-3 (BR-3): Multiple roles per practice (provider, staff, admin) with RBAC.
 
@@ -56,12 +58,10 @@ Derived from [BRD.md](./BRD.md) (v1 draft, July 2026), plus decisions made durin
 - Clinical decision support / therapy recommendations
 - Patient-facing application
 
-## 5. Open Questions / Gaps Carried Forward
+## 5. Open Questions — Resolved
 
-These don't block architecture, but need answers before the criteria library and pilot scope are finalized:
-
-1. BRD requirement numbering has gaps (no BR-13, A-1, C-2, C-4) — confirm nothing was meant to be there.
-2. Who curates the initial payer-criteria library, and from what source documents (public formulary/policy bulletins per A-2)? Is this manual, licensed, or AI-assisted extraction?
-3. What's the target set of drugs/payers for the synthetic MVP build? (To be decided before criteria library work starts.)
-4. E-fax vendor selection (Sfax, SRFax, Twilio, etc.) — needed before intake integration work, not before architecture.
-5. Pricing model (per-provider vs. per-PA vs. tiered) is explicitly subject to AKS/FMV legal review (§12) — not an engineering concern but flagged so it doesn't get baked into billing architecture prematurely.
+1. BRD requirement numbering gaps (no BR-13, A-1, C-2, C-4) — confirmed to be harmless gaps, nothing was meant to be there.
+2. Criteria library curation — handled by an AI agent (the Criteria-Authoring Agent) that drafts checklist items from uploaded real policy PDFs via retrieval, always reviewed and published by a human before use. See [ARCHITECTURE.md](./ARCHITECTURE.md).
+3. Target drug/payer set for the demo — 5 drugs, see [DEMO_DRUGS.md](./DEMO_DRUGS.md).
+4. E-fax — dropped from scope entirely, not deferred.
+5. Pricing model — out of scope entirely; this is a portfolio/demo build, not a commercial product, so AKS/FMV pricing considerations from BRD §12 don't apply.
