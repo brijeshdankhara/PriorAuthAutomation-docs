@@ -1,0 +1,82 @@
+{
+  "note": "Synthetic demo. Patient data is fabricated; criteria authored from the real Cigna Repatha policy (see ../DEMO_DRUGS.md).",
+  "pa_request_id": "c16fe80f-a971-4179-95b5-80be392f1a73",
+  "drug": "Repatha (evolocumab)",
+  "outcome": "ready_to_submit",
+  "review_mode": "auto_eligible",
+  "criteria_set_id": "6d8dca64-1027-4f1f-8b49-24b0c8b2b891",
+  "evaluations": [
+    {
+      "criterion": "Patient is \u2265 18 years of age",
+      "requirement_type": "age_threshold",
+      "status": "met",
+      "confidence": 0.99,
+      "citation": {
+        "document_id": "86d6ffc1-17e5-411e-98ab-2baa0721649e",
+        "page": 1,
+        "quote": "DOB: 03/14/1961 (age 65)"
+      },
+      "explanation": "The patient's date of birth is 03/14/1961 and is documented as age 65, which clearly satisfies the requirement of being \u2265 18 years of age."
+    },
+    {
+      "criterion": "Patient meets ONE of the following: (a) According to the prescriber, the patient is at risk for atherosclerotic cardiovascular disease (ASCVD), an ASCVD event, or a major adverse cardiovascular event (MACE); OR (b) Patient has diabetes",
+      "requirement_type": "diagnosis_match",
+      "status": "met",
+      "confidence": 0.99,
+      "citation": {
+        "document_id": "86d6ffc1-17e5-411e-98ab-2baa0721649e",
+        "page": 1,
+        "quote": "Prescriber confirms patient is at high risk for a further ASCVD event."
+      },
+      "explanation": "The prescriber explicitly confirms the patient is at high risk for a further ASCVD event, satisfying option (a) of the criterion."
+    },
+    {
+      "criterion": "Patient has tried one high-intensity statin therapy (i.e., atorvastatin \u2265 40 mg daily; rosuvastatin \u2265 20 mg daily [as a single-entity or as a combination product]) AND LDL-C level after this treatment regimen remains \u2265 70 mg/dL; OR patient has been determined to be statin-intolerant",
+      "requirement_type": "step_therapy",
+      "status": "met",
+      "confidence": 0.99,
+      "citation": {
+        "document_id": "86d6ffc1-17e5-411e-98ab-2baa0721649e",
+        "page": 1,
+        "quote": "Atorvastatin 80 mg daily (high-intensity) since 2025-09-15, ongoing. ... Most recent lipid panel (2026-05-02, on maximally tolerated statin): - LDL-C: 162 mg/dL"
+      },
+      "explanation": "The patient has tried atorvastatin 80 mg daily (which meets the \u2265 40 mg high-intensity statin requirement), and the LDL-C after this therapy remains at 162 mg/dL, which is \u2265 70 mg/dL. This satisfies the first option of the criterion."
+    },
+    {
+      "criterion": "If statin-intolerant via muscle symptoms: patient experienced skeletal-related muscle symptoms while receiving separate trials of both atorvastatin and rosuvastatin (as single-entity or combination products)",
+      "requirement_type": "step_therapy",
+      "status": "not_met",
+      "confidence": 0.95,
+      "citation": {
+        "document_id": "86d6ffc1-17e5-411e-98ab-2baa0721649e",
+        "page": 1,
+        "quote": "Atorvastatin 80 mg daily (high-intensity) since 2025-09-15, ongoing."
+      },
+      "explanation": "The patient is currently tolerating atorvastatin 80 mg daily with no mention of muscle symptoms on atorvastatin or any trial of rosuvastatin. The criterion requires skeletal-related muscle symptoms on separate trials of both atorvastatin and rosuvastatin, which is not documented and in fact contradicted by the patient's ongoing use of atorvastatin."
+    },
+    {
+      "criterion": "If statin-intolerant via muscle symptoms: the skeletal-related muscle symptoms resolved upon discontinuation of each respective statin therapy (atorvastatin and rosuvastatin)",
+      "requirement_type": "step_therapy",
+      "status": "not_met",
+      "confidence": 0.95,
+      "citation": {
+        "document_id": "86d6ffc1-17e5-411e-98ab-2baa0721649e",
+        "page": 1,
+        "quote": "Atorvastatin 80 mg daily (high-intensity) since 2025-09-15, ongoing."
+      },
+      "explanation": "The patient is currently taking atorvastatin 80 mg daily and is not documented as statin-intolerant. There is no mention of muscle symptoms, discontinuation of atorvastatin or rosuvastatin, or resolution of symptoms upon discontinuation. The criterion regarding statin intolerance via muscle symptoms does not apply to this patient's documented situation."
+    },
+    {
+      "criterion": "Patient must not be using Repatha concurrently with Lerochol (lerodalcibep-liga), Praluent (alirocumab), or Leqvio (inclisiran)",
+      "requirement_type": "other",
+      "status": "met",
+      "confidence": 0.97,
+      "citation": {
+        "document_id": "86d6ffc1-17e5-411e-98ab-2baa0721649e",
+        "page": 1,
+        "quote": "Patient is not currently on any other PCSK9 inhibitor, inclisiran, or alirocumab."
+      },
+      "explanation": "The prescriber explicitly states the patient is not currently on any other PCSK9 inhibitor, inclisiran, or alirocumab, which confirms the patient is not concurrently using Lerochol (lerodalcibep-liga), Praluent (alirocumab), or Leqvio (inclisiran)."
+    }
+  ]
+}

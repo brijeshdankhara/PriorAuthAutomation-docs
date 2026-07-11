@@ -22,6 +22,6 @@ As each drug's criteria set is built and demoed, this file will be updated with:
 |---|---|---|
 | Ozempic | _to be added_ | _to be added_ |
 | Humira | _to be added_ | _to be added_ |
-| Repatha | [Cigna National Formulary CNF605 — PCSK9 Inhibitors / Repatha PA Policy](https://static.cigna.com/assets/chcp/pdf/coveragePolicies/cnf/cnf_605_coveragepositioncriteria_proprotein_convertase_subtilisin_kexin_type_9_inhibitors_repatha_pa.pdf) (rev. 05/2026, [local copy](demo-artifacts/source-policies/cigna_repatha_pa_policy.pdf)) | _in progress_ |
+| Repatha | [Cigna National Formulary CNF605 — PCSK9 Inhibitors / Repatha PA Policy](https://static.cigna.com/assets/chcp/pdf/coveragePolicies/cnf/cnf_605_coveragepositioncriteria_proprotein_convertase_subtilisin_kexin_type_9_inhibitors_repatha_pa.pdf) (rev. 05/2026, [local copy](demo-artifacts/source-policies/cigna_repatha_pa_policy.pdf)) | [generated PA package](demo-artifacts/repatha_pa_package.json) + [synthetic chart](demo-artifacts/repatha_chart.pdf) |
 | Xolair | _to be added_ | _to be added_ |
 | Trikafta | _to be added_ | _to be added_ |
